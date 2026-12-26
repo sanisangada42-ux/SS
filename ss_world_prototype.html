@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>SS — Smart Message Helper</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#1a2940;--text:#f4f7fb;--muted:#aab7ca;--gold:#e6bd68;--line:#2b3b54}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#203451 0,#0b1220 42%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:880px;margin:auto;padding:26px 16px 60px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#f4d88f,#b88732);color:#172033;font-weight:900;font-size:23px}.brand h1{font-size:24px;margin:0;letter-spacing:.08em}.brand p{margin:0;color:var(--muted);font-size:13px}.hero{padding:26px 22px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,rgba(28,46,70,.95),rgba(17,28,45,.95));margin-bottom:18px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.hero h2{font-size:clamp(27px,6vw,40px);line-height:1.12;margin:9px 0}.hero p{color:var(--muted);margin:0;max-width:570px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:12px 7px;border-radius:13px;font-weight:650;cursor:pointer}.tab.active{border-color:var(--gold);color:var(--gold);background:#26344a}.card{background:rgba(18,29,48,.96);border:1px solid var(--line);border-radius:20px;padding:20px}.card h3{margin:0 0 4px;font-size:21px}.sub{color:var(--muted);font-size:14px;margin:0 0 18px}label{display:block;font-weight:650;margin:14px 0 7px}textarea,input,select{width:100%;border:1px solid var(--line);background:#0c1626;color:var(--text);border-radius:12px;padding:13px;font:inherit}textarea{min-height:112px;resize:vertical}button.primary{margin-top:15px;width:100%;border:0;border-radius:12px;padding:14px;background:var(--gold);color:#172033;font-weight:850;font-size:15px;cursor:pointer}button.secondary{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:10px;cursor:pointer}.output{display:none;margin-top:17px;padding:16px;border-radius:14px;background:#0c1626;border:1px solid var(--line);white-space:pre-wrap}.output.show{display:block}.outputhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;color:var(--gold);font-weight:750}.note{color:var(--muted);font-size:12px;margin-top:16px}.featuregrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.feature{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.feature b{display:block;margin-bottom:3px}.feature span{font-size:13px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(2,1fr)}.hero{padding:22px 18px}.card{padding:16px}.featuregrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="brand"><div class="logo">SS</div><div><h1>SS WORLD</h1><p>Small tools. Everyday help.</p></div></header>
+  <section class="hero"><div class="eyebrow">First prototype</div><h2>Say it better.<br>Understand more.</h2><p>A simple message helper for everyday communication. Choose a tool, enter your text and try the demo.</p></section>
+  <nav class="tabs" aria-label="Tools">
+    <button class="tab active" data-tool="message">✍️ Message Helper</button>
+    <button class="tab" data-tool="translate">🌐 Phrase Translate</button>
+    <button class="tab" data-tool="improve">✨ English Improver</button>
+    <button class="tab" data-tool="reply">💬 Smart Reply</button>
+  </nav>
+  <section class="card">
+    <h3 id="toolTitle">Message Helper</h3><p class="sub" id="toolSub">Turn a rough note into a clearer message.</p>
+    <label for="userText" id="inputLabel">What do you want to say?</label>
+    <textarea id="userText" placeholder="Example: I cannot come to school tomorrow because I have some work."></textarea>
+    <label for="style" id="styleLabel">Choose a style</label>
+    <select id="style"><option>Friendly</option><option>Polite</option><option>Professional</option></select>
+    <button class="primary" id="makeBtn">Create message</button>
+    <div class="output" id="output"><div class="outputhead"><span id="outputTitle">Your result</span><button class="secondary" id="copyBtn">Copy</button></div><div id="resultText"></div></div>
+    <p class="note" id="disclaimer">Prototype note: this first version uses simple examples and formatting, not a live AI service.</p>
+  </section>
+  <section class="featuregrid">
+    <div class="feature"><b>🌍 Made for everyone</b><span>Designed to work on phones, tablets and computers.</span></div>
+    <div class="feature"><b>🔒 Privacy-minded</b><span>Text stays in this browser demo; it is not sent to a server.</span></div>
+  </section>
+  <footer>SS World · Prototype 0.1 · Not yet a published website or app</footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')], text=document.getElementById('userText'), style=document.getElementById('style');
+let current='message';
+const config={
+ message:['Message Helper','Turn a rough note into a clearer message.','What do you want to say?','Create message'],
+ translate:['Phrase Translate','Try a few built-in everyday phrase examples.','Enter a phrase (or try “good morning”).','Translate phrase'],
+ improve:['English Improver','Get a simple grammar and clarity suggestion.','Write a sentence in English.','Improve English'],
+ reply:['Smart Reply','Create a short response based on a message you received.','Paste the message you received.','Suggest reply']
+};
+function selectTool(tool){current=tool;tabs.forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));document.getElementById('toolTitle').textContent=config[tool][0];document.getElementById('toolSub').textContent=config[tool][1];document.getElementById('inputLabel').textContent=config[tool][2];document.getElementById('makeBtn').textContent=config[tool][3];document.getElementById('output').classList.remove('show');}
+tabs.forEach(b=>b.addEventListener('click',()=>selectTool(b.dataset.tool)));
+function generate(){
+ const raw=text.value.trim(); if(!raw){text.focus();return}
+ let result='';
+ if(current==='message'){
+   const s=style.value;
+   if(s==='Friendly') result='Hi! '+raw.replace(/[.!?]*$/,'')+'. Hope you are doing well!';
+   else if(s==='Polite') result='Hello,\n\nI would like to say that '+raw.replace(/[.!?]*$/,'')+'.\n\nThank you for your understanding.';
+   else result='Dear Sir/Madam,\n\n'+raw.replace(/[.!?]*$/,'')+'.\n\nThank you for your time and consideration.';
+ } else if(current==='translate'){
+   const phrases={'good morning':'सुप्रभात / સુપ્રભાત','thank you':'धन्यवाद / આભાર','how are you':'आप कैसे हैं? / તમે કેમ છો?','good night':'शुभ रात्रि / શુભ રાત્રિ','hello':'नमस्ते / નમસ્તે'};
+   result=phrases[raw.toLowerCase()]||'This demo currently includes a few sample phrases only. A real translation service can be connected in a later version.';
+ } else if(current==='improve'){
+   result='Suggested clearer version:\n'+raw.replace(/\bi\b/g,'I').replace(/\s+/g,' ').replace(/\s+([,.!?])/g,'$1').replace(/([.!?])?$/,'$1');
+   if(!/[.!?]$/.test(result)) result+='.';
+   result+='\n\nTip: Use a capital letter at the beginning and punctuation at the end.';
+ } else {
+   result='Thanks for your message. I understand. I will get back to you soon.';
+   result+='\n\nThis is a sample reply. A real AI reply generator can be connected later.';
+ }
+ document.getElementById('resultText').textContent=result;document.getElementById('output').classList.add('show');
+}
+document.getElementById('makeBtn').addEventListener('click',generate);
+document.getElementById('copyBtn').addEventListener('click',async()=>{const v=document.getElementById('resultText').textContent;try{await navigator.clipboard.writeText(v);document.getElementById('copyBtn').textContent='Copied!';setTimeout(()=>document.getElementById('copyBtn').textContent='Copy',1400)}catch(e){document.getElementById('copyBtn').textContent='Select text to copy'}});
+</script>
+</body></html>
